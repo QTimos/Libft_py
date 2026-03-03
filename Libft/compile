@@ -1,0 +1,13 @@
+#!/bin/bash
+
+cc -Wall -Wextra -Werror -fsanitize=address -g -c tests.c -L. -lft -lbsd
+cc tests.o libft.a -lbsd -fsanitize=address -g -o tests
+rm -f *.o
+
+#cc -Wall -Wextra -Werror -Wno-suspicious-bzero -fsanitize=address -g -c tests.c
+#cc tests.o libft.a -lbsd -fsanitize=address -g -o tests
+#rm -f *.o
+
+#cc -Wall -Wextra -Werror -Wno-suspicious-bzero -c tests.c
+#cc tests.o libft.a -lbsd -o tests
+#rm -f *.o
